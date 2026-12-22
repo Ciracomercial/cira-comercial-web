@@ -1,8 +1,8 @@
 export const siteUrl = "https://www.ciracomercial.com";
 export const mapUrl = "";
 export const googleMapsUrl = "https://maps.app.goo.gl/SgehuHYHtk4aCfpo7";
-export const privacyNoticeLastUpdated = "29 de julio de 2026";
-export const siteLastModified = new Date("2026-07-30T00:00:00.000Z");
+export const privacyNoticeLastUpdated = "22 de diciembre de 2026";
+export const siteLastModified = new Date("2026-12-22T00:00:00.000Z");
 
 export const business = {
   name: "Cira Comercial",
