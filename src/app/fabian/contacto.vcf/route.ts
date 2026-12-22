@@ -16,6 +16,6 @@ export function GET() {
   ].join("\r\n");
   return new Response(vcard, { headers: {
     "Content-Type": "text/vcard; charset=utf-8",
-    "Content-Disposition": 'attachment; filename="Fabian-Rodriguez-Camacho.vcf"',
+    "Content-Disposition": 'inline; filename="Fabian-Rodriguez-Camacho.vcf"',
   } });
 }

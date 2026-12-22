@@ -27,7 +27,7 @@ export default function FabianCard() {
           <p className={styles.intro}>Soluciones para tu hogar y negocio.</p>
           <div className={styles.actions}>
             <a className={styles.primary} href={whatsappUrl} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <span aria-hidden="true">↗</span></a>
-            <a className={styles.save} href="/fabian/contacto.vcf" download="Fabian-Rodriguez-Camacho.vcf">Guardar contacto <span aria-hidden="true">＋</span></a>
+            <a className={styles.save} href="/fabian/contacto.vcf">Guardar contacto <span aria-hidden="true">＋</span></a>
             <div className={styles.secondary}>
               <a href={`tel:${business.phone}`}>Llamar</a>
               <a href={`mailto:${business.email}`}>Enviar correo</a>
@@ -40,8 +40,8 @@ export default function FabianCard() {
             <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer">{business.streetAddress}<br />{business.city}, {business.state}</a>
           </div>
           <section className={styles.qrSection} aria-label="Compartir tarjeta digital">
-            <Image src="/tarjetas/fabian-qr.svg" alt="Código QR para abrir la tarjeta digital de Fabián Rodríguez Camacho" width={164} height={164} unoptimized />
-            <div><h2>Conecta conmigo</h2><p>Escanea y guarda mis datos.</p><a className={styles.qrDownload} href="/tarjetas/fabian-qr.png" download="QR-Fabian-CIRA.png">Descargar QR</a><ShareCard url={cardUrl} /></div>
+            <Image src="/tarjetas/fabian-contacto-qr.svg" alt="Código QR con los datos de contacto de Fabián Rodríguez Camacho" width={164} height={164} unoptimized />
+            <div><h2>Agregar a Contactos</h2><p>Escanea y confirma que deseas guardar el contacto. Compatible con lectores de QR de contacto.</p><a className={styles.qrDownload} href="/tarjetas/fabian-contacto-qr.png" download="QR-Contacto-Fabian-CIRA.png">Descargar QR de contacto</a><ShareCard url={cardUrl} /></div>
           </section>
         </div>
         <footer className={styles.footer}><a href={siteUrl}>ciracomercial.com</a></footer>
