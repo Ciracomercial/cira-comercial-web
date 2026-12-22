@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MetricoolAnalytics } from "../components/metricool-analytics";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { RevealProvider } from "../components/reveal-provider";
 import { SiteIntro } from "../components/site-intro";
@@ -22,5 +23,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="es-MX" data-scroll-behavior="smooth"><body><IntroPageReveal /><SiteIntro />{children}<RevealProvider />{googleAnalyticsId ? <GoogleAnalytics gaId={googleAnalyticsId} /> : null}</body></html>;
+  return <html lang="es-MX" data-scroll-behavior="smooth"><body><IntroPageReveal /><SiteIntro />{children}<RevealProvider /><MetricoolAnalytics />{googleAnalyticsId ? <GoogleAnalytics gaId={googleAnalyticsId} /> : null}</body></html>;
 }
