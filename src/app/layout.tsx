@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import { MetricoolAnalytics } from "../components/metricool-analytics";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { RevealProvider } from "../components/reveal-provider";
+import { Snowfall } from "../components/snowfall";
 import { SiteIntro } from "../components/site-intro";
 import { IntroPageReveal } from "../components/intro-page-reveal";
 import { siteUrl } from "../lib/site";
 import "./globals.css";
+import "./liquid-glass.css";
+import "./snowfall.css";
 
 const siteDescription = "Productos de limpieza para hogar, negocio e industria en Nuevo Casas Grandes. Cira Comercial ofrece jarciería, desechables y atención personalizada.";
 const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
@@ -23,5 +26,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="es-MX" data-scroll-behavior="smooth"><body><IntroPageReveal /><SiteIntro />{children}<RevealProvider /><MetricoolAnalytics />{googleAnalyticsId ? <GoogleAnalytics gaId={googleAnalyticsId} /> : null}</body></html>;
+  return <html lang="es-MX" data-scroll-behavior="smooth"><body><Snowfall /><IntroPageReveal /><SiteIntro />{children}<RevealProvider /><MetricoolAnalytics />{googleAnalyticsId ? <GoogleAnalytics gaId={googleAnalyticsId} /> : null}</body></html>;
 }
