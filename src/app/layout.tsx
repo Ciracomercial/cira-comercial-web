@@ -6,6 +6,7 @@ import { SiteIntro } from "../components/site-intro";
 import { IntroPageReveal } from "../components/intro-page-reveal";
 import { siteUrl } from "../lib/site";
 import "./globals.css";
+import "./liquid-glass.css";
 
 const siteDescription = "Productos de limpieza para hogar, negocio e industria en Nuevo Casas Grandes. Cira Comercial ofrece jarciería, desechables y atención personalizada.";
 const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;

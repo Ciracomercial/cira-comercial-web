@@ -1,0 +1,129 @@
+/* Lightweight glass treatment: solid surfaces are the baseline fallback. */
+.site-header {
+  top: 12px;
+  width: min(1280px, calc(100% - 24px));
+  margin: 12px auto 16px;
+  border: 1px solid #dfe4f3;
+  border-radius: 24px;
+  background: #f5f7fe;
+  box-shadow: inset 0 1px 0 #fff, 0 8px 32px #2432710d;
+}
+.site-header.is-scrolled {
+  border-color: #cdd5ed;
+  background: #f1f4fd;
+  box-shadow: inset 0 1px 0 #fff, 0 12px 36px #2432711f;
+}
+.header-content { width: calc(100% - 36px); gap: 18px; }
+.header-brand strong { color: var(--blue-deep); }
+.primary-nav > a[aria-current="page"]:not(.button) { color: var(--blue); }
+
+/* A raised inner rim and fixed highlights suggest curved glass without JS. */
+.button-primary {
+  position: relative;
+  border: 1px solid #bee8c8;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(165deg, #287b43, #185e32);
+  box-shadow: inset 0 1px 0 #ffffff70, inset 0 -2px 3px #10452435,
+    0 5px 14px #123e3024;
+}
+.button-primary::before {
+  position: absolute;
+  inset: 3px 10px auto;
+  height: 38%;
+  border-radius: inherit;
+  background: linear-gradient(#ffffff24, #ffffff00);
+  pointer-events: none;
+  content: "";
+}
+.button-primary:hover, .button-primary:focus-visible {
+  background: linear-gradient(165deg, #216f3a, #124c28);
+  box-shadow: inset 0 1px 0 #ffffff85, 0 8px 20px #123e3030;
+}
+
+.product-category-card {
+  border: 1px solid #ffffff70;
+  border-radius: 26px;
+  box-shadow: inset 0 1px 0 #ffffff80, 0 10px 30px #24327117;
+}
+.product-category-card-content {
+  position: relative;
+  width: calc(100% - 24px);
+  margin: 12px;
+  padding: 20px 16px;
+  border: 1px solid #ffffff65;
+  border-radius: 18px;
+  color: #fff;
+  background: #243271;
+  box-shadow: inset 0 1px 0 #ffffff40, 0 6px 18px #0c123324;
+}
+.product-category-card-content::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #ffffff12, transparent 58%);
+  pointer-events: none;
+  content: "";
+}
+.product-category-description { color: #f1f3ff; }
+.product-category-card:hover, .product-category-card:focus-visible {
+  border-color: #bcc8f0;
+  box-shadow: 0 18px 38px #24327129;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: linear-gradient(115deg, #ffffffee, #eef2fbc9);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+  }
+  .site-header.is-scrolled {
+    background: linear-gradient(115deg, #ffffffe8, #e9eefbd9);
+  }
+  .product-category-card-content {
+    background: linear-gradient(135deg, #243271e6, #1c2859e6);
+    -webkit-backdrop-filter: blur(12px) saturate(125%);
+    backdrop-filter: blur(12px) saturate(125%);
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .header-brand small { display: none; }
+  .primary-nav { gap: 12px; }
+  .primary-nav > a:not(.button) { font-size: .78rem; }
+  .site-header .nav-quote { padding: 10px 12px; font-size: .75rem; }
+}
+@media (max-width: 900px) {
+  .site-header { top: 8px; width: calc(100% - 16px); margin: 8px auto 12px; border-radius: 21px; }
+  .header-content { width: calc(100% - 28px); }
+  .primary-nav {
+    top: calc(100% + 8px);
+    right: -1px;
+    left: -1px;
+    border: 1px solid #d6deef;
+    border-radius: 21px;
+    background: #f5f7fe;
+    box-shadow: 0 14px 32px #24327124;
+  }
+  .primary-nav.is-open { max-height: min(490px, calc(100dvh - 110px)); overflow-y: auto; }
+  .primary-nav > a:not(.button) { padding: 13px 8px; border-radius: 10px; }
+  .primary-nav > a:not(.button):hover { background: #e7ecfa; }
+}
+@media (max-width: 600px) {
+  .product-category-card { border-radius: 23px; }
+  .product-category-card-content { padding: 18px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .header-content, .header-brand img, .button-primary,
+  .product-category-card, .product-category-image img { transition: none; }
+  .button-primary:hover, .product-category-card:hover,
+  .product-category-card:focus-visible { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header, .site-header.is-scrolled, .primary-nav { background: #f5f7fe; }
+  .product-category-card-content { background: #243271; }
+  .site-header, .product-category-card-content {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
