@@ -73,12 +73,12 @@
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-header {
-    background: linear-gradient(115deg, #ffffffee, #eef2fbc9);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
-    backdrop-filter: blur(20px) saturate(140%);
+    background: linear-gradient(115deg, #ffffff8c, #eef2fb70);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
   }
   .site-header.is-scrolled {
-    background: linear-gradient(115deg, #ffffffe8, #e9eefbd9);
+    background: linear-gradient(115deg, #ffffffa6, #e9eefb8c);
   }
   .product-category-card-content {
     background: linear-gradient(135deg, #243271e6, #1c2859e6);
@@ -104,6 +104,13 @@
     border-radius: 21px;
     background: #f5f7fe;
     box-shadow: 0 14px 32px #24327124;
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .primary-nav {
+      background: linear-gradient(115deg, #ffffffd9, #eef2fbc7);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+    }
   }
   .primary-nav.is-open { max-height: min(490px, calc(100dvh - 110px)); overflow-y: auto; }
   .primary-nav > a:not(.button) { padding: 13px 8px; border-radius: 10px; }
